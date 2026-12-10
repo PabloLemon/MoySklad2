@@ -1,6 +1,7 @@
-package Authorisation;
+package Test;
 
-import Authorisation.pages.BasePage;
+import Models.*;
+import Pages.BasePage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -34,6 +35,11 @@ public class SettingUser extends BasePage {
         waitDriver.until(ExpectedConditions.visibilityOf(NAME));
         NAME.sendKeys(name);
     }
+
+    public String getNameValue() {
+        return NAME.getAttribute("value");
+    }
+
     public void secondNamePut(String secName) {
         SECONDNAME.sendKeys(secName);
     }
@@ -53,5 +59,13 @@ public class SettingUser extends BasePage {
         LASTNAME.clear();
         PHONE.clear();
         POSITION.clear();
+    }
+
+    public void fillUserForm(UserInfo user){
+        namePut(user.getName());
+        secondNamePut(user.getSecondName());
+        lastNamePut(user.getLastName());
+        phonePut(user.getPhone());
+        positionPut(user.getPosition());
     }
 }

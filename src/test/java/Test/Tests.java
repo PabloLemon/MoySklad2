@@ -1,7 +1,10 @@
-package Authorisation;
+package Test;
 
-import Authorisation.pages.LoginPage;
-import Authorisation.pages.MenuPage;
+
+import Pages.LoginPage;
+import Pages.MenuPage;
+import Models.UserInfo;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -27,11 +30,16 @@ public class Tests extends BaseTest {
 
     @Test
     public void pageSettings(){
+        UserInfo testUser = UserInfo.builder()
+                .name("Pablo")
+                .secondName("Non")
+                .lastName("Escobar")
+                .phone("55-555-555")
+                .position("QA Engineer")
+                .build();
+        settingUser.fillUserForm(testUser);
+        String actualNameField = settingUser.getNameValue();
 
-        settingUser.namePut("Pablo");
-        settingUser.secondNamePut("Non");
-        settingUser.lastNamePut("Escobar");
-        settingUser.phonePut("12347676");
-        settingUser.positionPut("Qa engineer");
+        Assert.assertEquals(actualNameField,"Pablo","Поле осталось пустым");
     }
 }
